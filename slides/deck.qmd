@@ -1,0 +1,296 @@
+---
+# Built from outline.md. Slide numbers in the notes follow the outline.
+# The speaker notes hold my words from the outline as keywords in bold with
+# the sentence behind them.
+pagetitle: "Three months off, and what came after"
+lang: en-GB
+format:
+  revealjs:
+    theme: [default, deck.scss]
+    width: 1600
+    height: 900
+    margin: 0.06
+    controls: false
+    progress: false
+    slide-number: c/t
+    menu: false
+    hash: true
+    transition: none
+    embed-resources: true
+    center: false
+    include-in-header:
+      - file: font-face.html
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+library(ggplot2)
+library(dplyr)
+library(readr)
+library(tidyr)
+
+# data/commits.csv is a copy of the commits dataset of my aboutme package:
+# my commits per day and hour in the ETH work organisations. The script
+# data-raw/commits.R of that package documents how they are counted.
+# The periods are set here: before the leave is October 2025 to January 2026,
+# since July is July 2026 to the last day in the data.
+commits <- read_csv("../data/commits.csv", col_types = "Diii") |>
+  mutate(
+    month = format(date, "%Y-%m"),
+    period = case_when(
+      month >= "2025-10" & month <= "2026-01" ~ "before",
+      month >= "2026-07" ~ "since_july"
+    )
+  ) |>
+  filter(!is.na(period)) |>
+  count(period, weekday, hour, wt = commits, name = "commits")
+
+last_day <- max(read_csv("../data/commits.csv", col_types = "Diii")$date)
+last_day_text <- paste(as.integer(format(last_day, "%d")),
+  format(last_day, "%B %Y"))
+
+paper <- "#F6F1E7"
+ink <- "#1A1714"
+grey <- "#B9B2A6"
+accent <- "#901C6C"
+
+days <- c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+# Every weekday and hour of one period, with the share of that period's
+# commits. Empty cells stay in the grid so that both charts have the same
+# shape.
+period_grid <- function(name) {
+  one <- commits |>
+    filter(period == name)
+  expand_grid(weekday = 1:7, hour = 0:23) |>
+    left_join(one, by = c("weekday", "hour")) |>
+    mutate(
+      commits = coalesce(commits, 0),
+      share = commits / sum(commits),
+      day = factor(days[weekday], levels = rev(days))
+    )
+}
+
+period_stats <- function(name) {
+  one <- commits |>
+    filter(period == name)
+  list(
+    n = sum(one$commits),
+    off = round(100 * sum(one$commits[one$hour >= 18 | one$hour < 7]) /
+      sum(one$commits)),
+    weekend = round(100 * sum(one$commits[one$weekday >= 6]) /
+      sum(one$commits))
+  )
+}
+
+before <- period_stats("before")
+since <- period_stats("since_july")
+
+# Commits per month since July against commits per month before the leave:
+# four months before, five months since (July to early December).
+times <- round((since$n / 5) / (before$n / 4))
+times_word <- c("two", "three", "four", "five", "six", "seven", "eight",
+  "nine", "ten")[times - 1]
+times_Word <- paste0(toupper(substr(times_word, 1, 1)), substring(times_word, 2))
+
+# One colour scale for both charts, so that a dark cell means the same share
+# of a period's commits on both slides.
+share_max <- max(period_grid("before")$share, period_grid("since_july")$share)
+
+heatmap <- function(name) {
+  ggplot(period_grid(name), aes(x = hour, y = day, fill = share)) +
+    geom_tile(colour = paper, linewidth = 2) +
+    annotate("rect", xmin = 6.5, xmax = 17.5, ymin = 0.5, ymax = 7.5,
+      fill = NA, colour = ink, linewidth = 1.2, linetype = "dashed") +
+    scale_fill_gradient(low = "#E9E2D3", high = accent,
+      limits = c(0, share_max), trans = "sqrt", guide = "none") +
+    scale_x_continuous(breaks = seq(0, 21, 3),
+      labels = sprintf("%02d:00", seq(0, 21, 3)), expand = c(0, 0)) +
+    coord_cartesian(clip = "off") +
+    theme_minimal(base_size = 30,
+      base_family = "Atkinson Hyperlegible Next") +
+    theme(
+      plot.background = element_rect(fill = paper, colour = NA),
+      panel.background = element_rect(fill = paper, colour = NA),
+      panel.grid = element_blank(),
+      axis.title = element_blank(),
+      axis.text = element_text(colour = ink),
+      text = element_text(colour = ink)
+    )
+}
+```
+
+## {.title-slide-own}
+
+::: {.placeholder}
+PHOTO: the beach, full slide
+:::
+
+::: {.ta}
+[Lars Schöbitz](https://www.linkedin.com/in/larsschoebitz), Global Health Engineering, ETH Zurich
+
+Swiss Reproducibility Network, annual meeting, Lugano, 10 December 2026
+:::
+
+::: {.notes}
+**Slide 1, the beach. 40 seconds.**
+
+- **This is what I did** for three months this year. A beautiful beach, sunshine.
+- **I did not work.** Unpaid leave, February to April.
+- **Best decision** I have made in the 15 years since I started work.
+:::
+
+## Before the leave: `r before$n` commits in four months
+
+```{r}
+#| label: heatmap-before
+#| fig-width: 16
+#| fig-height: 5.1
+#| fig-alt: "Heatmap of my commits by weekday and hour from October 2025 to January 2026. Almost all commits fall between 07:00 and 18:00 from Monday to Thursday."
+heatmap("before")
+```
+
+::: {.key}
+`r before$off` percent before 07:00 or after 18:00. Friday is empty.
+:::
+
+::: {.source}
+My commits in the ETH work organisations on GitHub, October 2025 to January 2026, by weekday and hour. Dashed: 07:00 to 18:00.
+:::
+
+::: {.notes}
+**Slide 2, before. 30 seconds.**
+
+- **Each square** is an hour of the week. The darker, the more of my commits.
+- **Office hours,** Monday to Thursday.
+- **`r before$n` commits** in four months.
+:::
+
+## Since July: `r format(since$n, big.mark = ",")` commits in five months
+
+```{r}
+#| label: heatmap-since
+#| fig-width: 16
+#| fig-height: 5.1
+#| fig-alt: "Heatmap of my commits by weekday and hour from July to early December 2026. Commits are spread over all seven days and over the early morning and the evening."
+heatmap("since_july")
+```
+
+::: {.key}
+`r since$off` percent before 07:00 or after 18:00. `r since$weekend` percent at the weekend.
+:::
+
+::: {.source}
+Same source, July to `r last_day_text`. Part of the early and late share is agents that ran in my name while I was away from the desk.
+:::
+
+::: {.notes}
+**Slide 3, since July. 50 seconds.**
+
+- **Then I came back.** Claude Code, agents, GitHub.
+- **`r times_Word` times the commits** per month.
+- **Almost a third** of them before seven in the morning or after six in the evening. Friday is a working day now. The weekend has colour.
+- **Honest footnote:** part of this is agents that ran in my name. I cannot tell you how large that part is, and that is a finding too.
+:::
+
+## What filled those hours
+
+::: {.big-list style="font-size: 1.15em; padding-top: 0.2em;"}
+- **Git for Scientists**: at ETH in July, at the Research Data Conference in Bern in November
+- **Agents for Scientists**: at ETH in September
+- **FAIR by doing**: a proposal for a training programme for ETH researchers
+- **Talks**: Data Stewardship Network, Research Data Conference, EnhanceR Symposium
+- **Working group** on AI disclosure in the Global Federation of Reproducibility Networks
+:::
+
+::: {.key}
+The two workshop series are paid for by the Swiss Reproducibility Network. Thank you.
+:::
+
+::: {.notes}
+**Slide 4, the report. 30 seconds.** Shown, not read out.
+
+- **I spare you the details.** The list is on the slide.
+- **Much of it** was supported by the Swiss Reproducibility Network. Thank you.
+- **What is left for me** are bigger questions, and I think they are questions for this room.
+:::
+
+## {.adm-slide}
+
+::: {.quote .large}
+When agents write the analysis and the paper, the data and its documentation are the only parts left for us to get right.
+:::
+
+::: {.fragment .key}
+They are the parts we reward least.
+:::
+
+::: {.notes}
+**Slide 5, the claim. 50 seconds.** One click.
+
+- **Agents can write** the analysis and the paper today, and they can do it reproducibly.
+- **What they cannot do** is collect the data and know what a column means.
+- **The data and the documentation** are the only thing that matters then.
+- **CLICK.** They are the parts we reward least.
+:::
+
+## Three questions I cannot answer
+
+::: {.big-list}
+::: {.fragment}
+- **Who declared** their AI use in their last paper, and how?
+:::
+
+::: {.fragment}
+- **Who reviews** `r times_word` times the output?
+:::
+
+::: {.fragment}
+- Reproducibility has never been this possible. **Why are the foundations still missing?**
+:::
+:::
+
+::: {.notes}
+**Slide 6, the questions. 70 seconds.** Three clicks. No answers.
+
+- **CLICK. Declaring AI use.** How do we do this? Ask the room for hands, wait.
+- **CLICK. Drowning.** My chart is one person. Multiply it by everyone. Journals collapse under submissions and find no reviewers. How do we keep from producing more than we can humanly handle?
+- **CLICK. The foundations.** It is basically possible today for anyone to work reproducibly. Still, most groups have no version control and no documentation. Why?
+:::
+
+## Next year, an answer from this network
+
+::: {.big-list}
+- People in this room think about these questions more than I can
+- Bring them together in 2027, at ETH and across the nodes
+- Proposed for **September 2028**: a conference with the African Reproducibility Network and the Global Federation of Reproducibility Networks
+:::
+
+::: {.notes}
+**Slide 7, the invitation. 40 seconds.**
+
+- **People in this room** think about this more, and have more time to think about it openly.
+- **I would love** to bring them together, so that next year we report on something we came up with within the Swiss Reproducibility Network.
+- **2028:** the conference we proposed with Gorka, the African Reproducibility Network and the Global Federation.
+:::
+
+## {.title-slide-own}
+
+::: {.placeholder}
+PHOTO: the beach again, full slide
+:::
+
+::: {.tt}
+I have to leave early to be home in time.
+:::
+
+::: {.notes}
+**Slide 8, the exit. 10 seconds.**
+
+- **That is the direction** I am taking.
+- **Unfortunately** I have to leave early to be home in time. We stay in touch.
+:::
