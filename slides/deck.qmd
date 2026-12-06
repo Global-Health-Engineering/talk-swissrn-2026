@@ -19,6 +19,8 @@ format:
     embed-resources: true
     center: false
     link-external-newwindow: true
+    include-after-body:
+      - file: replay-gif.html
     include-in-header:
       - file: font-face.html
 execute:
@@ -147,9 +149,12 @@ work_outline <- function(name) {
 # An hour without commits keeps the colour of the empty week; hours with
 # commits run from a light to a dark purple. name = NULL draws the empty week. The weekend is a panel of its own, set
 # apart from the working week.
-heatmap <- function(name = NULL, outline = TRUE) {
-  grid <- period_grid(if (is.null(name)) "before" else name)
-  if (is.null(name)) grid$per_month <- NA_real_
+# grid = a grid of its own, used by the timelapse of slide 6.
+heatmap <- function(name = NULL, outline = TRUE, grid = NULL) {
+  if (is.null(grid)) {
+    grid <- period_grid(if (is.null(name)) "before" else name)
+    if (is.null(name)) grid$per_month <- NA_real_
+  }
   p <- ggplot(grid, aes(x = hour, y = day, fill = per_month)) +
     geom_tile(colour = paper, linewidth = 2)
   if (outline) {
@@ -232,7 +237,7 @@ heatmap(NULL)
 ```
 
 ::: {.source}
-Source: commits dataset of my aboutme package
+Source: commits dataset of my [aboutme package](https://larnsce.github.io/aboutme/)
 :::
 
 ::: {.notes}
@@ -258,7 +263,7 @@ heatmap("before")
 ```
 
 ::: {.source}
-Source: commits dataset of my aboutme package
+Source: commits dataset of my [aboutme package](https://larnsce.github.io/aboutme/)
 :::
 
 ::: {.notes}
@@ -284,7 +289,7 @@ heatmap("may_june")
 ```
 
 ::: {.source}
-Source: commits dataset of my aboutme package
+Source: commits dataset of my [aboutme package](https://larnsce.github.io/aboutme/)
 :::
 
 ::: {.notes}
@@ -300,20 +305,68 @@ Source: commits dataset of my aboutme package
 :::
 
 ```{r}
-#| label: heatmap-since
-#| fig-width: 16
-#| fig-height: 6.4
-#| fig-alt: "Heatmap of my commits by weekday and hour from July to early December 2026. Commits are spread over all seven days and over the early morning and the evening, far beyond the bold outline of my working hours."
-heatmap("since_july")
+#| label: timelapse-since
+#| fig-alt: "Timelapse of my commits by weekday and hour from July to early December 2026, one frame per week. The grid fills up over all seven days, the early morning and the evening, far beyond the bold outline of my working hours."
+# The chart since July as a timelapse: one frame per week, the commits up to
+# that week, on the colours of the other charts. It plays once and stops on
+# the state of the last day in the data. The file is written next to the deck
+# and is not tracked.
+since_days <- raw |>
+  filter(date >= as.Date("2026-07-01"))
+
+grid_until <- function(end) {
+  cells <- since_days |>
+    filter(date <= end) |>
+    count(weekday, hour, wt = commits, name = "commits")
+  expand_grid(weekday = 1:7, hour = 0:23) |>
+    left_join(cells, by = c("weekday", "hour")) |>
+    mutate(
+      per_month = commits / period_months[["since_july"]],
+      day = factor(days[weekday], levels = rev(days)),
+      part = factor(if_else(weekday >= 6, "weekend", "week"),
+        levels = c("week", "weekend"))
+    )
+}
+
+week_ends <- unique(c(
+  seq(as.Date("2026-07-05"), last_day, by = "week"), last_day
+))
+
+frame_dir <- tempfile("frames")
+dir.create(frame_dir)
+frame_files <- vapply(seq_along(week_ends), function(i) {
+  end <- week_ends[i]
+  file <- file.path(frame_dir, sprintf("frame-%03d.png", i))
+  ragg::agg_png(file, width = 1600, height = 690, res = 100)
+  print(
+    heatmap("since_july", grid = grid_until(end)) +
+      labs(caption = paste0("<span style='color:", accent,
+        "; font-size:34pt;'>**2026-07-01**</span> to <span style='color:",
+        accent, "; font-size:34pt;'>**", format(end, "%Y-%m-%d"),
+        "**</span>")) +
+      theme(plot.caption = ggtext::element_markdown(hjust = 0, size = 24,
+        margin = margin(t = 14)), plot.caption.position = "plot")
+  )
+  dev.off()
+  file
+}, character(1))
+
+frames <- magick::image_read(frame_files)
+magick::image_write(
+  magick::image_animate(frames, delay = 50, loop = 1, optimize = TRUE),
+  "since-july-timelapse.gif"
+)
+knitr::include_graphics("since-july-timelapse.gif")
 ```
 
 ::: {.source}
-Source: commits dataset of my aboutme package
+Source: commits dataset of my [aboutme package](https://larnsce.github.io/aboutme/)
 :::
 
 ::: {.notes}
 **Slide 6, since July. 40 seconds.**
 
+- **The chart plays once** when the slide opens, week by week, about 11 seconds, and stops on the last day.
 - **Claude Code, agents, GitHub.**
 - **`r times_Word` times the commits** per month.
 - **`r since$off` percent** outside my working hours, `r since$weekend` percent at the weekend, to `r last_day_text`. Friday is a working day now. The weekend has colour.
@@ -325,23 +378,27 @@ Source: commits dataset of my aboutme package
 ::: {.timeline}
 []{.tl-corner} [Jul]{.tl-month} [Aug]{.tl-month} [Sep]{.tl-month} [Oct]{.tl-month} [Nov]{.tl-month} [Dec]{.tl-month} [Jan 2027]{.tl-month}
 
+[]{.tl-line}
 [Writing]{.tl-row}
 [[Blog: Who wrote this?](https://ghe.ethz.ch/ghe-blog-news/2026/07/blog-who-wrote-this-scientific-integrity-at-eth-zurich-in-the-age-of-ai.html)]{.tl-cell style="grid-column: 2;"}
 [[AI disclosure](https://council.science/our-work/ai-disclosure-in-research/), GFRN]{.tl-cell style="grid-column: 4;"}
 [[Blog: Data package in a day](https://ghe.ethz.ch/ghe-blog-news/2026/10/blog-from-a-raw-spreadsheet-to-a-published-data-package-in-a-day.html)]{.tl-cell style="grid-column: 5;"}
 
+[]{.tl-line}
 [Proposals]{.tl-row}
-[[AGUASAN 2027](https://github.com/Global-Health-Engineering/aguasan) (withdrawn)]{.tl-cell style="grid-column: 3;"}
+[[AGUASAN](https://github.com/Global-Health-Engineering/aguasan) (withdrawn)]{.tl-cell style="grid-column: 3;"}
 [[FAIR by doing](https://github.com/Global-Health-Engineering/fair-training)]{.tl-cell style="grid-column: 4;"}
-[openwashdata 2028]{.tl-cell style="grid-column: 5;"}
-[[SDSC Proof of Concept](https://github.com/openwashdata/sdsc-fairkit-poc)]{.tl-cell style="grid-column: 4;"}
+[[openwashdata]{.tl-long} conference 2028]{.tl-cell style="grid-column: 5;"}
+[[SDSC Proof of&nbsp;Concept](https://github.com/openwashdata/sdsc-fairkit-poc)]{.tl-cell style="grid-column: 4;"}
 
+[]{.tl-line}
 [Talks]{.tl-row}
 [[Data Stewardship Network](https://ghe-open.ch/slides/#data-stewardship-network-autumn-community-meeting-2026---eth-zurich)]{.tl-cell style="grid-column: 4;"}
 [[Research Data Conference](https://zenodo.org/records/24379169)]{.tl-cell style="grid-column: 6;"}
 [[SwissRN annual meeting](https://ghe-open.ch/slides/)]{.tl-cell style="grid-column: 7;"}
 [[EnhanceR Symposium](https://github.com/Global-Health-Engineering/talk-enhancer)]{.tl-cell style="grid-column: 6;"}
 
+[]{.tl-line}
 [Workshops]{.tl-row .tl-base}
 [[Git for Scientists](https://gitforsci-ghe.github.io/website/), ETH]{.tl-cell .tl-base style="grid-column: 2;"}
 [[Agents for Scientists](https://agentsforsci-ghe.github.io/website/), ETH]{.tl-cell .tl-base style="grid-column: 4;"}

@@ -113,3 +113,4 @@ The deck sets the periods: before the leave is October 2025 to January 2026, sin
 - TODO I practise the talk to match the 5 minutes.
 - TODO slides 7 and 9 link the one page summary of the SDSC proposal at https://github.com/openwashdata/sdsc-fairkit-poc. The repository is built on my laptop and not public yet; the links work once it is.
 - TODO slide 6: add a column for assisted commits to the commits dataset in aboutme, so the share of commits with agents can go on the slide from code.
+- TODO the source line of the chart slides links https://larnsce.github.io/aboutme/. The aboutme repository is private on 6 December, so the link gives a 404 until the package is public.
