@@ -65,3 +65,17 @@ Slide 9: Title can go. The first question can also hyperlink my slides from DSN 
 slide 10: remove final sentence
 
 slide 11
+
+---
+
+review 3
+
+"Source: my commits in the GitHub organisations of my ETH work." isn't this in aboutme? From May to June, i also worked Wednesday afternoon, line can move there. "Part of that is agents that ran in my name while I was away from the desk." it's mostly agents, no? Do I have the percentage by agents?
+
+I don't want that small print on the slides. Source: X is enough. Then the % outside work hours can be a subtitle at the same place for each slide.
+
+slide 7: Remove title. Rather increase font size.
+
+slide 9: remove third bullet
+
+slide 11: remove the 80 percent part. it's okay to say we will look for funding. The page needs something like: Proposal to Congressi ... also with link to website.
