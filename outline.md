@@ -1,6 +1,6 @@
 # Outline: SwissRN annual meeting 2026 talk
 
-Talk at the annual meeting of the Swiss Reproducibility Network, Thursday 10 December 2026, Lugano. About 5 minutes. The talk reports on the year, makes one claim and leaves the room with open questions.
+Talk at the annual meeting of the Swiss Reproducibility Network, Thursday 10 December 2026, Lugano. A slot of 5 minutes. The talk reports on the year, makes one claim and leaves the room with open questions.
 
 How this file works: my own words come first, in a quote block. Words in [square brackets] are readings I am not sure of. Below sit the decisions and the slide plan. Lines that start with TODO are still open and are mine to answer. The deck in `slides/deck.qmd` is built from this file.
 
@@ -30,21 +30,56 @@ How this file works: my own words come first, in a quote block. Words in [square
 - I returned to work in May, so the leave of February to April stands.
 - The second chart runs up to the day of the data (3 December 2026), five months since July.
 - The commit counts come from the commits dataset of my aboutme package, where a script documents how they are counted. With that count the numbers are 344 commits before the leave and 2,142 since July, five times the commits per month (the first draft said 180, 1,644 and nine times).
-- The list on slide 4 names Git for Scientists, Agents for Scientists, FAIR by doing and the talks, workshops and conferences. FAIRqual is not on it. I retracted the talk at FORRT AI in Metascience, so it is not on the list either.
+- The list on slide 4 (slide 5 since 4 December) names Git for Scientists, Agents for Scientists, FAIR by doing and the talks, workshops and conferences. FAIRqual is not on it. I retracted the talk at FORRT AI in Metascience, so it is not on the list either.
 - The fairqual repositories stay in the commit counts.
+
+## Decisions of 4 December 2026
+
+- The photos are in. Slide 1 is the empty beach, a new slide 2 shows two photos side by side (a child walking on the beach, a child building a nest in the sand), and the last slide shows the children lying in the sand next to the exit line.
+- The deck has 9 slides. The opening words are split over slides 1 and 2, 20 seconds each, so the length of the talk stays the same.
+- The deck uses copies of the photos in `slides/img/`, made smaller and with the camera and location details taken out.
+
+## Decisions of 6 December 2026
+
+- FAIR by doing on slide 5: a proposal for a training programme for ETH researchers, where Git and agents are learned by publishing FAIR data, in two sessions of four hours. It is the long form of the rawtoweb workshop, which has 75 minutes. rawtoweb is not named on the slide; the link is in the speaker notes.
+- Slide 8 names the 2028 conference and, more important, the people and networks behind the application: Josiline Chigwada for the African Reproducibility Network, Gorka Fraga González for the Swiss Reproducibility Network, Elizabeth Tilley and me for ETH Zurich.
+- Checked against the co-applicants form of the application: Elizabeth Tilley is the main applicant, the three co-applicants are me, Josiline Chigwada and Gorka Fraga González (his surname is written with the accent). The Global Federation of Reproducibility Networks is not an applicant; the application names it once, as a channel for promotion through the Swiss Reproducibility Network.
+- No exit line on the last slide. Slide 9 is the photo alone, and I close in my own words.
+- The original photos are deleted from this folder. The deck keeps the smaller copies in `slides/img/`, without camera and location details.
+
+## Changes after my review of 6 December 2026
+
+My review per slide is in `slides/review.md`. What it led to:
+
+- The deck has 12 slides.
+- Title slide: a title ("Three months off, and what came after"), larger text and the line "Report of the SwissRN Local Node ETH Zurich".
+- Slide 2 has the title "Activities: February, March, April".
+- The charts: an empty week comes first (Monday to Sunday, 24 hours, the weekend set apart). The hours run from 0 to 24 along the bottom, one square per hour. The dashed line is the outline of my working hours: Monday, Tuesday and Thursday 8 to 17, Wednesday 8 to 12, Friday off. A chart for May and June 2026 sits between the two others.
+- The colour of a square now shows the commits per month in that hour of the week, on one scale for all three charts. Before, it showed the share of the period's commits, which made the chart since July look pale next to the one dark Thursday square of the first period.
+- The share "outside the working hours" is counted against the dashed outline (before: before 07:00 or after 18:00).
+- The list of the year is a timeline from July 2026 to January 2027 with rows for writing, proposals, talks and workshops. The workshops are the base row. Work with a public page carries a link that opens in a new tab. The two blog posts and the proposals (AGUASAN, FAIR by doing, SDSC, openwashdata 2028) are on it.
+- The claim sits on the photo of the pink elephants (photo by avansear on Unsplash, <https://unsplash.com/photos/neon-elephant-signs-for-games-prizes-NU_05vnWjBM>, credited on the slide).
+- The three points after the claim: how do we keep track of what is human (with the blog post of July), getting data sharing right matters more than ever (with the blog post of October), what makes an agent's work reproducible.
+- The invitation is split: one slide on the node work at ETH in 2027, one on the conference with partners, topics and what comes next.
+- Confirmed on 6 December: Thursday was the teaching day of the openwashdata course (ds4owd) in 2025, which is why Thursday stands out before the leave. FAIR by doing was submitted to the FAIR Coalition of ETH Zurich; the proposal is open, brings all the workshops together and can become an offer in another proposal. The line on slide 11 stays: decision in February 2027, about 80 percent of the funding open. Emmanuel Boakye is on slide 11 as keynote speaker; the co-applicants are me, Josiline Chigwada and Gorka Fraga González.
+- The last slide is a thank you slide with my details, a QR code to my newsletter bitz and the photo of the children on the right.
 
 ## Slide plan
 
 | Slide | Time | What is on it | What I say |
-|---|---|---|---|
-| 1 | 0:00 | The beach photo, name, event | Three months off, best decision in 15 years |
-| 2 | 0:40 | Chart: October 2025 to January 2026, 344 commits | Office hours, Monday to Thursday |
-| 3 | 1:10 | Chart: July to 3 December 2026, 2,142 commits | Five times the commits per month, almost a third outside 07:00 to 18:00, part of it agents in my name |
-| 4 | 2:00 | List of the year's workshops and talks, thanks to SwissRN | I spare you the details |
-| 5 | 2:30 | The claim, then "They are the parts we reward least" | Agents write the paper; the data is what is left for us |
-| 6 | 3:20 | Three questions, one per click | AI disclosure, who reviews all of this, why the foundations are missing |
-| 7 | 4:30 | Next year an answer from this network; conference proposed for September 2028 | The invitation |
-| 8 | 5:10 | The beach again: "I have to leave early to be home in time." | The exit line |
+|----|----|----|----|
+| 1 | 0:00 | The beach photo with title, node, name and event | This is what I did for three months |
+| 2 | 0:20 | Activities: February, March, April. Two photos | I did not work, best decision in 15 years |
+| 3 | 0:40 | The empty week | Seven rows, 24 squares, one per hour |
+| 4 | 0:55 | Chart: October 2025 to January 2026, 344 commits | Inside the dashed line of my working hours |
+| 5 | 1:20 | Chart: May to June 2026, 246 commits | Then I came back |
+| 6 | 1:35 | Chart: July to 3 December 2026, 2,142 commits | Five times the commits per month, more than half outside my working hours, part of it agents in my name |
+| 7 | 2:15 | Timeline of the year, thanks to SwissRN | I spare you the details |
+| 8 | 2:45 | The claim on the elephant photo, then "They are the parts we reward least" | Agents write the paper; the data is what is left for us |
+| 9 | 3:30 | Three points, one per click | What is human, data sharing, agents and reproducibility |
+| 10 | 4:30 | 2027: the local node at ETH | Connect the ETH researchers on reproducibility and agentic AI |
+| 11 | 5:00 | September 2028: the conference, partners, topics, decision in February 2027 | The invitation |
+| 12 | 5:30 | Thank you, details, QR code, photo | A word on the photo |
 
 ## The data behind the charts
 
@@ -54,8 +89,7 @@ The deck sets the periods: before the leave is October 2025 to January 2026, sin
 
 ## Open
 
-- TODO the beach photo for slides 1 and 8, as `slides/img/beach.jpg`.
-- TODO slide 4: is "a proposal for a training programme for ETH researchers" the right line for FAIR by doing?
-- TODO the wording on the 2028 conference: may it be named in this room before the venue has decided?
 - TODO are slides shown from my laptop?
-- TODO is the exit line true on the day (leaving early)?
+- TODO the slot is 5 minutes and the plan now runs to about 5:40. What goes?
+- TODO slide 7: without a link are the SDSC proposal and the conference proposal (both in private repositories).
+- TODO slide 7: the slides of this talk go to ghe-open.ch/slides, which the timeline links to already.
