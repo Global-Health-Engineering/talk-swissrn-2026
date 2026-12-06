@@ -67,7 +67,9 @@ paper <- "#F6F1E7"
 ink <- "#1A1714"
 grey <- "#B9B2A6"
 accent <- "#901C6C"
-empty_cell <- "#E9E2D3"
+empty_cell <- "#E4DCCB"
+tint <- "#DDB0CE"
+dark <- "#5E0D45"
 
 days <- c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
@@ -88,7 +90,8 @@ period_grid <- function(name) {
     left_join(one, by = c("weekday", "hour")) |>
     mutate(
       commits = coalesce(commits, 0),
-      per_month = commits / period_months[[name]],
+      per_month = if_else(commits == 0, NA_real_,
+        commits / period_months[[name]]),
       day = factor(days[weekday], levels = rev(days)),
       part = factor(if_else(weekday >= 6, "weekend", "week"),
         levels = c("week", "weekend"))
@@ -121,7 +124,8 @@ times_Word <- paste0(toupper(substr(times_word, 1, 1)), substring(times_word, 2)
 # One colour scale for all charts: a cell of the same colour means the same
 # number of commits per month in that hour of the week on every slide.
 per_month_max <- max(period_grid("before")$per_month,
-  period_grid("may_june")$per_month, period_grid("since_july")$per_month)
+  period_grid("may_june")$per_month, period_grid("since_july")$per_month,
+  na.rm = TRUE)
 
 # The outline of my working hours, drawn in the panel of the working week.
 # In that panel Friday sits at 1 and Monday at 5.
@@ -131,21 +135,22 @@ work_outline <- tibble(
   part = factor("week", levels = c("week", "weekend"))
 )
 
-# name = NULL draws the empty week. The weekend is a panel of its own, set
+# An hour without commits keeps the colour of the empty week; hours with
+# commits run from a light to a dark purple. name = NULL draws the empty week. The weekend is a panel of its own, set
 # apart from the working week.
 heatmap <- function(name = NULL, outline = TRUE) {
   grid <- period_grid(if (is.null(name)) "before" else name)
-  if (is.null(name)) grid$per_month <- 0
+  if (is.null(name)) grid$per_month <- NA_real_
   p <- ggplot(grid, aes(x = hour, y = day, fill = per_month)) +
     geom_tile(colour = paper, linewidth = 2)
   if (outline) {
     p <- p + geom_polygon(data = work_outline, aes(x = x, y = y),
-      inherit.aes = FALSE, fill = NA, colour = ink, linewidth = 1.2,
-      linetype = "dashed")
+      inherit.aes = FALSE, fill = NA, colour = ink, linewidth = 2.6,
+      linejoin = "mitre")
   }
   p +
     facet_grid(part ~ ., scales = "free_y", space = "free_y") +
-    scale_fill_gradient(low = empty_cell, high = accent,
+    scale_fill_gradient(low = tint, high = dark, na.value = empty_cell,
       limits = c(0, per_month_max), trans = "sqrt", guide = "none") +
     scale_x_continuous(breaks = seq(-0.5, 23.5, 1), labels = 0:24,
       limits = c(-0.5, 23.5), expand = c(0, 0)) +
@@ -168,9 +173,11 @@ heatmap <- function(name = NULL, outline = TRUE) {
 
 ## {.title-slide-own background-image="img/beach.jpg" background-size="cover" background-position="center"}
 
-::: {.title-on-photo}
-[Three months off, and what came after]{.tt-photo}
+::: {.title-in-sky}
+Three months off, and what came after
+:::
 
+::: {.title-on-photo}
 Report of the SwissRN Local Node ETH Zurich
 
 [Lars Schöbitz](https://www.linkedin.com/in/larsschoebitz), Global Health Engineering, ETH Zurich
@@ -199,47 +206,47 @@ Swiss Reproducibility Network, annual meeting, Lugano, 10 December 2026
 - **Best decision** I have made in the 15 years since I started work.
 :::
 
-## A work week: Monday to Sunday, 24 hours
+## A week: Monday to Sunday, 24 hours
 
 ```{r}
 #| label: heatmap-empty
 #| fig-width: 16
 #| fig-height: 6.4
-#| fig-alt: "An empty grid of the week: seven rows from Monday to Sunday, with the weekend set apart, and 24 columns for the hours of the day from 0 to 24."
-heatmap(NULL, outline = FALSE)
+#| fig-alt: "An empty grid of the week: seven rows from Monday to Sunday, with the weekend set apart, and 24 columns for the hours of the day from 0 to 24. A bold line marks my working hours."
+heatmap(NULL)
 ```
 
 ::: {.notes}
 **Slide 3, the empty week. 15 seconds.**
 
 - **One week.** Seven rows, Monday to Sunday. 24 squares in a row, one per hour.
+- **The bold line** is my working hours: Monday, Tuesday and Thursday 8 to 17, Wednesday until 12, Friday off.
 - **Next:** where my work lands in this week.
 :::
 
-## Before the leave, October 2025 to January 2026: `r before$n` commits in four months
+## Before the leave, Oct 2025 to Jan 2026: `r before$n` commits
 
 ```{r}
 #| label: heatmap-before
 #| fig-width: 16
 #| fig-height: 6.4
-#| fig-alt: "Heatmap of my commits by weekday and hour from October 2025 to January 2026. Almost all commits fall inside the dashed outline of my working hours, with Thursday the darkest row."
+#| fig-alt: "Heatmap of my commits by weekday and hour from October 2025 to January 2026. Almost all commits fall inside the bold outline of my working hours, with Thursday the darkest row."
 heatmap("before")
 ```
 
 ::: {.source}
-Dashed: my working hours. The darker a square, the more commits per month in that hour. `r before$off` percent fall outside the working hours. Source: my commits in the GitHub organisations of my ETH work.
+Bold line: my working hours. The darker a square, the more commits per month in that hour. `r before$off` percent fall outside the working hours. Source: my commits in the GitHub organisations of my ETH work.
 :::
 
 ::: {.notes}
 **Slide 4, before. 25 seconds.**
 
-- **The dashed line** is my working hours: Monday, Tuesday and Thursday 8 to 17, Wednesday until 12, Friday off.
 - **The darker a square,** the more commits per month in that hour.
-- **`r before$n` commits** in four months, almost all inside the line.
+- **`r before$n` commits** in four months, almost all inside the bold line.
 - **Thursday** was the day I taught the openwashdata course in 2025; the course material was committed on the teaching day.
 :::
 
-## Back at work, May to June 2026: `r may_june$n` commits in two months
+## Back at work, May to June 2026: `r may_june$n` commits
 
 ```{r}
 #| label: heatmap-may-june
@@ -265,7 +272,7 @@ Same source and colours. `r may_june$off` percent fall outside the working hours
 #| label: heatmap-since
 #| fig-width: 16
 #| fig-height: 6.4
-#| fig-alt: "Heatmap of my commits by weekday and hour from July to early December 2026. Commits are spread over all seven days and over the early morning and the evening, far beyond the dashed outline of my working hours."
+#| fig-alt: "Heatmap of my commits by weekday and hour from July to early December 2026. Commits are spread over all seven days and over the early morning and the evening, far beyond the bold outline of my working hours."
 heatmap("since_july")
 ```
 
@@ -289,18 +296,20 @@ Same source and colours, July to `r last_day_text`. `r since$off` percent fall o
 
 [Writing]{.tl-row}
 [[Blog: Who wrote this?](https://ghe.ethz.ch/ghe-blog-news/2026/07/blog-who-wrote-this-scientific-integrity-at-eth-zurich-in-the-age-of-ai.html)]{.tl-cell style="grid-column: 2;"}
-[[AI disclosure standard](https://council.science/our-work/ai-disclosure-in-research/), input with GFRN]{.tl-cell style="grid-column: 4;"}
-[[Blog: From a raw spreadsheet to a published data package in a day](https://ghe.ethz.ch/ghe-blog-news/2026/10/blog-from-a-raw-spreadsheet-to-a-published-data-package-in-a-day.html)]{.tl-cell style="grid-column: 5 / span 2;"}
+[[AI disclosure](https://council.science/our-work/ai-disclosure-in-research/), GFRN]{.tl-cell style="grid-column: 4;"}
+[[Blog: Data package in a day](https://ghe.ethz.ch/ghe-blog-news/2026/10/blog-from-a-raw-spreadsheet-to-a-published-data-package-in-a-day.html)]{.tl-cell style="grid-column: 5;"}
 
 [Proposals]{.tl-row}
 [[AGUASAN 2027](https://github.com/Global-Health-Engineering/aguasan) (withdrawn)]{.tl-cell style="grid-column: 3;"}
-[[FAIR by doing](https://github.com/Global-Health-Engineering/fair-training), FAIR Coalition ETH<br>SDSC Proof of Concept]{.tl-cell style="grid-column: 4;"}
-[openwashdata 2028, Monte Verità]{.tl-cell style="grid-column: 5;"}
+[[FAIR by doing](https://github.com/Global-Health-Engineering/fair-training)]{.tl-cell style="grid-column: 4;"}
+[openwashdata 2028]{.tl-cell style="grid-column: 5;"}
+[SDSC Proof of Concept]{.tl-cell style="grid-column: 4;"}
 
 [Talks]{.tl-row}
 [[Data Stewardship Network](https://ghe-open.ch/slides/#data-stewardship-network-autumn-community-meeting-2026---eth-zurich)]{.tl-cell style="grid-column: 4;"}
-[[Research Data Conference](https://zenodo.org/records/24379169)<br>[EnhanceR Symposium](https://github.com/Global-Health-Engineering/talk-enhancer)]{.tl-cell style="grid-column: 6;"}
+[[Research Data Conference](https://zenodo.org/records/24379169)]{.tl-cell style="grid-column: 6;"}
 [[SwissRN annual meeting](https://ghe-open.ch/slides/)]{.tl-cell style="grid-column: 7;"}
+[[EnhanceR Symposium](https://github.com/Global-Health-Engineering/talk-enhancer)]{.tl-cell style="grid-column: 6;"}
 
 [Workshops]{.tl-row .tl-base}
 [[Git for Scientists](https://gitforsci-ghe.github.io/website/), ETH]{.tl-cell .tl-base style="grid-column: 2;"}
@@ -309,8 +318,8 @@ Same source and colours, July to `r last_day_text`. `r since$off` percent fall o
 [[rawtoweb](https://rawtoweb.github.io/website/dcc-2027/), Basel]{.tl-cell .tl-base style="grid-column: 8;"}
 :::
 
-::: {.key .timeline-key}
-The workshops carry everything above them. The Swiss Reproducibility Network pays for two of the series. Thank you.
+::: {.ack .timeline-ack}
+**Funding and support:** [Swiss Reproducibility Network (SwissRN)](https://www.swissrn.org/contents/community/nodes/) local node at ETH Zurich & [Data Stewardship Network at ETH Zurich](https://library.ethz.ch/en/researching-and-publishing/data-management-and-policies/research-data-management/data-stewardship.html), funded by the [swissuniversities Open Science Programme](https://www.swissuniversities.ch/en/topics/open-science/open-science-programme) & [Global Health Engineering group at ETH Zurich](https://ghe.ethz.ch/)
 :::
 
 ::: {.notes}
@@ -326,36 +335,26 @@ Only if someone asks: FAIR by doing went to the FAIR Coalition of ETH Zurich. Th
 
 ## {.elephant-slide background-image="img/elephant.jpg" background-size="cover" background-position="center top"}
 
-::: {.claim-on-photo}
-::: {.quote}
-When agents write the analysis and the paper, the data and its documentation are the only parts left for us to get right.
-:::
-
-::: {.fragment .claim-key}
-They are the parts we reward least.
-:::
-:::
-
 [Photo: [avansear on Unsplash](https://unsplash.com/photos/neon-elephant-signs-for-games-prizes-NU_05vnWjBM)]{.photo-credit}
 
 ::: {.notes}
-**Slide 8, the claim, the elephant in the room. 45 seconds.** One click.
+**Slide 8, the claim, the elephant in the room. 45 seconds.** Only the photo; the claim is spoken.
 
 - **Agents can write** the analysis and the paper today, and they can do it reproducibly.
 - **What they cannot do** is collect the data and know what a column means.
-- **The data and the documentation** are the only thing that matters then.
-- **CLICK.** They are the parts we reward least.
+- **The claim:** when agents write the analysis and the paper, the data and its documentation are the only parts left for us to get right.
+- **They are the parts** we reward least.
 :::
 
-## What is left for me
+## {.left-slide}
 
 ::: {.big-list .left-list}
 ::: {.fragment}
-- **How do we keep track of what is human?** [[Blog: Who wrote this?](https://ghe.ethz.ch/ghe-blog-news/2026/07/blog-who-wrote-this-scientific-integrity-at-eth-zurich-in-the-age-of-ai.html)]{.ref}
+- **How do we keep track of what is human?** [[Blog: Who wrote this?](https://ghe.ethz.ch/ghe-blog-news/2026/07/blog-who-wrote-this-scientific-integrity-at-eth-zurich-in-the-age-of-ai.html) · [Slides: Data Stewardship Network](https://ghe-open.ch/slides/#data-stewardship-network-autumn-community-meeting-2026---eth-zurich)]{.ref}
 :::
 
 ::: {.fragment}
-- More important than ever: **that we get the data sharing right.** [[Blog: From a raw spreadsheet to a published data package in a day](https://ghe.ethz.ch/ghe-blog-news/2026/10/blog-from-a-raw-spreadsheet-to-a-published-data-package-in-a-day.html)]{.ref}
+- More important than ever: **that we get the data sharing right.** [[Blog: From a raw spreadsheet to a published data package in a day](https://ghe.ethz.ch/ghe-blog-news/2026/10/blog-from-a-raw-spreadsheet-to-a-published-data-package-in-a-day.html) · [washr](https://openwashdata.github.io/washr/) · [pkgreview](https://github.com/openwashdata/pkgreview) · [Guide](https://openwashdata.github.io/fair-publishing/)]{.ref}
 :::
 
 ::: {.fragment}
@@ -376,7 +375,6 @@ They are the parts we reward least.
 ::: {.big-list .left-list}
 - Connect the ETH researchers who work on **reproducibility and agentic AI**
 - A node session in spring 2027: short talks from their groups, and a practical part with their own data
-- People in this room think about these questions more than I can. Join us.
 :::
 
 ::: {.notes}

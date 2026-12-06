@@ -209,17 +209,27 @@ $presentation-h3-font-size: 1.1em;
 
 // Changes after my review of 6 December 2026 (slides/review.md).
 // Title slide: title and details on one paper label over the photo.
+.reveal .title-in-sky {
+  position: absolute;
+  left: 0;
+  top: 40px;
+  padding: 0.3em 0.5em;
+  background: var(--paper);
+  font-size: 2.1em;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.reveal .title-in-sky p { margin: 0; }
 .reveal .title-on-photo {
   position: absolute;
   left: 0;
-  top: 470px;
-  padding: 0.6em 0.9em 0.3em;
+  top: 690px;
+  padding: 0.5em 0.8em 0.2em;
   background: var(--paper);
-  font-size: 1.05em;
-  max-width: 1420px;
+  font-size: 0.95em;
 }
-.reveal .title-on-photo p { margin: 0 0 0.35em 0; }
-.reveal .title-on-photo .tt-photo { font-size: 2em; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; display: block; margin-bottom: 0.15em; }
+.reveal .title-on-photo p { margin: 0 0 0.3em 0; }
 
 // Photo pair under a title.
 .reveal .photo-pair-slide .photo-pair img { height: 720px; max-height: 720px; }
@@ -236,18 +246,18 @@ $presentation-h3-font-size: 1.1em;
 // as the base row.
 .reveal .timeline {
   display: grid;
-  grid-template-columns: 6.2em repeat(7, 1fr);
-  gap: 10px 10px;
-  font-size: 0.58em;
-  line-height: 1.2;
-  margin-top: 0.2em;
+  grid-template-columns: 5.6em repeat(7, 1fr);
+  gap: 8px 8px;
+  font-size: 0.64em;
+  line-height: 1.12;
+  margin-top: -0.4em;
   align-items: stretch;
 }
 .reveal .timeline p { display: contents; }
 .reveal .timeline .tl-corner { grid-column: 1; }
 .reveal .timeline .tl-month { font-weight: 800; border-bottom: 3px solid var(--ink); padding-bottom: 0.3em; }
 .reveal .timeline .tl-row { grid-column: 1; font-weight: 800; padding-top: 0.5em; }
-.reveal .timeline .tl-cell { background: #E9E2D3; padding: 0.45em 0.6em; min-height: 3.4em; }
+.reveal .timeline .tl-cell { background: #E9E2D3; padding: 0.35em 0.5em; min-height: 2.3em; }
 .reveal .timeline .tl-cell.tl-base { background: var(--accent); color: var(--paper); font-weight: 800; }
 .reveal .timeline .tl-cell.tl-base a { color: var(--paper); }
 .reveal .timeline .tl-row.tl-base { color: var(--accent); }
@@ -282,3 +292,8 @@ $presentation-h3-font-size: 1.1em;
 
 // Credit for the elephant photo, on the photo at the top left.
 .reveal .photo-credit { position: absolute; left: 0; top: 0; font-size: 0.5em; background: var(--paper); padding: 0.2em 0.5em; }
+
+// Second review, 6 December 2026.
+.reveal .timeline-ack { font-size: 0.5em; margin-top: 0.7em; }
+.reveal .left-slide .left-list { padding-top: 0.2em; }
+.reveal .left-list .ref a { margin-right: 0.1em; }

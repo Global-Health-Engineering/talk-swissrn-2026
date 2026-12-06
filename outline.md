@@ -64,18 +64,29 @@ My review per slide is in `slides/review.md`. What it led to:
 - Confirmed on 6 December: Thursday was the teaching day of the openwashdata course (ds4owd) in 2025, which is why Thursday stands out before the leave. FAIR by doing was submitted to the FAIR Coalition of ETH Zurich; the proposal is open, brings all the workshops together and can become an offer in another proposal. The line on slide 11 stays: decision in February 2027, about 80 percent of the funding open. Emmanuel Boakye is on slide 11 as keynote speaker; the co-applicants are me, Josiline Chigwada and Gorka Fraga González.
 - The last slide is a thank you slide with my details, a QR code to my newsletter bitz and the photo of the children on the right.
 
+## Changes after my second review of 6 December 2026
+
+- Title slide: two boxes, the title in the sky and the details at the bottom, so the beach stays visible.
+- Slide 3 is "A week" and shows the outline of my working hours. The outline is a bold line on all charts.
+- Chart colours: an hour without commits keeps the colour of the empty week, hours with commits run from a light to a dark purple.
+- The titles of slides 4 and 5 fit on one line.
+- Timeline: larger text, one box per piece of work, the blog post of October in October only. The funding and support statement of Git for Scientists stands at the bottom.
+- Slide 8 is the photo alone; I say the claim.
+- Slide 9 has no title. The first point also links my slides for the Data Stewardship Network, the second links washr, pkgreview and the guide.
+- Slide 10: the last sentence is gone.
+
 ## Slide plan
 
 | Slide | Time | What is on it | What I say |
 |----|----|----|----|
 | 1 | 0:00 | The beach photo with title, node, name and event | This is what I did for three months |
 | 2 | 0:20 | Activities: February, March, April. Two photos | I did not work, best decision in 15 years |
-| 3 | 0:40 | The empty week | Seven rows, 24 squares, one per hour |
+| 3 | 0:40 | The empty week with the outline of my working hours | Seven rows, 24 squares, one per hour |
 | 4 | 0:55 | Chart: October 2025 to January 2026, 344 commits | Inside the dashed line of my working hours |
 | 5 | 1:20 | Chart: May to June 2026, 246 commits | Then I came back |
 | 6 | 1:35 | Chart: July to 3 December 2026, 2,142 commits | Five times the commits per month, more than half outside my working hours, part of it agents in my name |
 | 7 | 2:15 | Timeline of the year, thanks to SwissRN | I spare you the details |
-| 8 | 2:45 | The claim on the elephant photo, then "They are the parts we reward least" | Agents write the paper; the data is what is left for us |
+| 8 | 2:45 | The photo of the pink elephants, nothing else | The claim: agents write the paper, the data is what is left for us, and it is what we reward least |
 | 9 | 3:30 | Three points, one per click | What is human, data sharing, agents and reproducibility |
 | 10 | 4:30 | 2027: the local node at ETH | Connect the ETH researchers on reproducibility and agentic AI |
 | 11 | 5:00 | September 2028: the conference, partners, topics, decision in February 2027 | The invitation |
@@ -93,3 +104,5 @@ The deck sets the periods: before the leave is October 2025 to January 2026, sin
 - TODO the slot is 5 minutes and the plan now runs to about 5:40. What goes?
 - TODO slide 7: without a link are the SDSC proposal and the conference proposal (both in private repositories).
 - TODO slide 7: the slides of this talk go to ghe-open.ch/slides, which the timeline links to already.
+- TODO slide 9: the one page brief of the SDSC proposal has no public address yet, so it is not linked.
+- TODO slide 11: my second review ends at the heading "slide 11", without a comment.
