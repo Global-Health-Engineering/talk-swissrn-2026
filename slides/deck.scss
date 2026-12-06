@@ -215,7 +215,8 @@ $presentation-h3-font-size: 1.1em;
   top: 40px;
   padding: 0.3em 0.5em;
   background: var(--paper);
-  font-size: 2.1em;
+  font-size: 1.75em;
+  white-space: nowrap;
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -248,16 +249,16 @@ $presentation-h3-font-size: 1.1em;
   display: grid;
   grid-template-columns: 5.6em repeat(7, 1fr);
   gap: 8px 8px;
-  font-size: 0.64em;
+  font-size: 0.68em;
   line-height: 1.12;
-  margin-top: -0.4em;
+  margin-top: 0;
   align-items: stretch;
 }
 .reveal .timeline p { display: contents; }
 .reveal .timeline .tl-corner { grid-column: 1; }
 .reveal .timeline .tl-month { font-weight: 800; border-bottom: 3px solid var(--ink); padding-bottom: 0.3em; }
 .reveal .timeline .tl-row { grid-column: 1; font-weight: 800; padding-top: 0.5em; }
-.reveal .timeline .tl-cell { background: #E9E2D3; padding: 0.35em 0.5em; min-height: 2.3em; }
+.reveal .timeline .tl-cell { background: #E9E2D3; padding: 0.3em 0.5em; min-height: 2.1em; }
 .reveal .timeline .tl-cell.tl-base { background: var(--accent); color: var(--paper); font-weight: 800; }
 .reveal .timeline .tl-cell.tl-base a { color: var(--paper); }
 .reveal .timeline .tl-row.tl-base { color: var(--accent); }
@@ -297,3 +298,12 @@ $presentation-h3-font-size: 1.1em;
 .reveal .timeline-ack { font-size: 0.5em; margin-top: 0.7em; }
 .reveal .left-slide .left-list { padding-top: 0.2em; }
 .reveal .left-list .ref a { margin-right: 0.1em; }
+
+// Third review, 6 December 2026: one subtitle line under the title of every
+// chart slide, a short source line, no title on the timeline.
+.reveal .sub { font-size: 1.05em; font-weight: 800; color: var(--accent); margin: 0.1em 0 0.3em 0; }
+.reveal .sub p { margin: 0; }
+.reveal .conference-key a::after { content: "\00a0\2197"; font-weight: 800; text-decoration: none; display: inline-block; }
+// The arrow stays with the last word of a link on the timeline.
+.reveal .timeline a::after { display: inline; }
+.reveal .timeline-slide .timeline-ack { margin-top: 0.6em; }

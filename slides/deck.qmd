@@ -74,10 +74,13 @@ dark <- "#5E0D45"
 days <- c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
 # My working hours: Monday, Tuesday and Thursday 08:00 to 17:00, Wednesday
-# 08:00 to 12:00, Friday off.
-in_work_hours <- function(weekday, hour) {
+# 08:00 to 12:00, Friday off. In May and June 2026 I also worked on
+# Wednesday afternoon.
+wed_end <- c(before = 12, may_june = 17, since_july = 12)
+
+in_work_hours <- function(weekday, hour, name) {
   (weekday %in% c(1, 2, 4) & hour >= 8 & hour < 17) |
-    (weekday == 3 & hour >= 8 & hour < 12)
+    (weekday == 3 & hour >= 8 & hour < wed_end[[name]])
 }
 
 # Every weekday and hour of one period, with the commits per month in that
@@ -103,7 +106,7 @@ period_stats <- function(name) {
     filter(period == name)
   list(
     n = sum(one$commits),
-    off = round(100 * sum(one$commits[!in_work_hours(one$weekday, one$hour)]) /
+    off = round(100 * sum(one$commits[!in_work_hours(one$weekday, one$hour, name)]) /
       sum(one$commits)),
     weekend = round(100 * sum(one$commits[one$weekday >= 6]) /
       sum(one$commits))
@@ -129,11 +132,17 @@ per_month_max <- max(period_grid("before")$per_month,
 
 # The outline of my working hours, drawn in the panel of the working week.
 # In that panel Friday sits at 1 and Monday at 5.
-work_outline <- tibble(
-  x = c(7.5, 16.5, 16.5, 11.5, 11.5, 16.5, 16.5, 7.5),
-  y = c(5.5, 5.5, 3.5, 3.5, 2.5, 2.5, 1.5, 1.5),
-  part = factor("week", levels = c("week", "weekend"))
-)
+work_outline <- function(name) {
+  if (wed_end[[name]] == 17) {
+    xy <- tibble(x = c(7.5, 16.5, 16.5, 7.5), y = c(5.5, 5.5, 1.5, 1.5))
+  } else {
+    xy <- tibble(
+      x = c(7.5, 16.5, 16.5, 11.5, 11.5, 16.5, 16.5, 7.5),
+      y = c(5.5, 5.5, 3.5, 3.5, 2.5, 2.5, 1.5, 1.5)
+    )
+  }
+  mutate(xy, part = factor("week", levels = c("week", "weekend")))
+}
 
 # An hour without commits keeps the colour of the empty week; hours with
 # commits run from a light to a dark purple. name = NULL draws the empty week. The weekend is a panel of its own, set
@@ -144,7 +153,9 @@ heatmap <- function(name = NULL, outline = TRUE) {
   p <- ggplot(grid, aes(x = hour, y = day, fill = per_month)) +
     geom_tile(colour = paper, linewidth = 2)
   if (outline) {
-    p <- p + geom_polygon(data = work_outline, aes(x = x, y = y),
+    p <- p + geom_polygon(
+      data = work_outline(if (is.null(name)) "before" else name),
+      aes(x = x, y = y),
       inherit.aes = FALSE, fill = NA, colour = ink, linewidth = 2.6,
       linejoin = "mitre")
   }
@@ -208,6 +219,10 @@ Swiss Reproducibility Network, annual meeting, Lugano, 10 December 2026
 
 ## A week: Monday to Sunday, 24 hours
 
+::: {.sub}
+Bold line: my working hours
+:::
+
 ```{r}
 #| label: heatmap-empty
 #| fig-width: 16
@@ -215,6 +230,10 @@ Swiss Reproducibility Network, annual meeting, Lugano, 10 December 2026
 #| fig-alt: "An empty grid of the week: seven rows from Monday to Sunday, with the weekend set apart, and 24 columns for the hours of the day from 0 to 24. A bold line marks my working hours."
 heatmap(NULL)
 ```
+
+::: {.source}
+Source: commits dataset of my aboutme package
+:::
 
 ::: {.notes}
 **Slide 3, the empty week. 15 seconds.**
@@ -226,6 +245,10 @@ heatmap(NULL)
 
 ## Before the leave, Oct 2025 to Jan 2026: `r before$n` commits
 
+::: {.sub}
+`r before$off` percent outside my working hours
+:::
+
 ```{r}
 #| label: heatmap-before
 #| fig-width: 16
@@ -235,7 +258,7 @@ heatmap("before")
 ```
 
 ::: {.source}
-Bold line: my working hours. The darker a square, the more commits per month in that hour. `r before$off` percent fall outside the working hours. Source: my commits in the GitHub organisations of my ETH work.
+Source: commits dataset of my aboutme package
 :::
 
 ::: {.notes}
@@ -248,6 +271,10 @@ Bold line: my working hours. The darker a square, the more commits per month in 
 
 ## Back at work, May to June 2026: `r may_june$n` commits
 
+::: {.sub}
+`r may_june$off` percent outside my working hours
+:::
+
 ```{r}
 #| label: heatmap-may-june
 #| fig-width: 16
@@ -257,16 +284,20 @@ heatmap("may_june")
 ```
 
 ::: {.source}
-Same source and colours. `r may_june$off` percent fall outside the working hours.
+Source: commits dataset of my aboutme package
 :::
 
 ::: {.notes}
 **Slide 5, May to June. 15 seconds.**
 
-- **Then I came back.** Two months of finding my way in.
+- **Then I came back.** Two months of finding my way in. I also worked on Wednesday afternoons, so the line is a full box.
 :::
 
 ## Since July: `r format(since$n, big.mark = ",")` commits in five months
+
+::: {.sub}
+`r since$off` percent outside my working hours
+:::
 
 ```{r}
 #| label: heatmap-since
@@ -277,7 +308,7 @@ heatmap("since_july")
 ```
 
 ::: {.source}
-Same source and colours, July to `r last_day_text`. `r since$off` percent fall outside the working hours, `r since$weekend` percent at the weekend. Part of that is agents that ran in my name while I was away from the desk.
+Source: commits dataset of my aboutme package
 :::
 
 ::: {.notes}
@@ -285,11 +316,11 @@ Same source and colours, July to `r last_day_text`. `r since$off` percent fall o
 
 - **Claude Code, agents, GitHub.**
 - **`r times_Word` times the commits** per month.
-- **`r since$off` percent** outside my working hours. Friday is a working day now. The weekend has colour.
-- **Honest footnote:** part of this is agents that ran in my name. I cannot tell you how large that part is, and that is a finding too.
+- **`r since$off` percent** outside my working hours, `r since$weekend` percent at the weekend, to `r last_day_text`. Friday is a working day now. The weekend has colour.
+- **Mostly with agents:** about three quarters of these commits carry a line that says Claude assisted, outside my working hours about four in five. CHECK before I say it: the number is a count of 6 December over my clones and is not in the dataset of the chart. How many of them ran with me away from the desk, the commits do not say.
 :::
 
-## What filled those hours
+## {.timeline-slide}
 
 ::: {.timeline}
 []{.tl-corner} [Jul]{.tl-month} [Aug]{.tl-month} [Sep]{.tl-month} [Oct]{.tl-month} [Nov]{.tl-month} [Dec]{.tl-month} [Jan 2027]{.tl-month}
@@ -303,7 +334,7 @@ Same source and colours, July to `r last_day_text`. `r since$off` percent fall o
 [[AGUASAN 2027](https://github.com/Global-Health-Engineering/aguasan) (withdrawn)]{.tl-cell style="grid-column: 3;"}
 [[FAIR by doing](https://github.com/Global-Health-Engineering/fair-training)]{.tl-cell style="grid-column: 4;"}
 [openwashdata 2028]{.tl-cell style="grid-column: 5;"}
-[SDSC Proof of Concept]{.tl-cell style="grid-column: 4;"}
+[[SDSC Proof of Concept](https://github.com/openwashdata/sdsc-fairkit-poc)]{.tl-cell style="grid-column: 4;"}
 
 [Talks]{.tl-row}
 [[Data Stewardship Network](https://ghe-open.ch/slides/#data-stewardship-network-autumn-community-meeting-2026---eth-zurich)]{.tl-cell style="grid-column: 4;"}
@@ -354,20 +385,15 @@ Only if someone asks: FAIR by doing went to the FAIR Coalition of ETH Zurich. Th
 :::
 
 ::: {.fragment}
-- More important than ever: **that we get the data sharing right.** [[Blog: From a raw spreadsheet to a published data package in a day](https://ghe.ethz.ch/ghe-blog-news/2026/10/blog-from-a-raw-spreadsheet-to-a-published-data-package-in-a-day.html) · [washr](https://openwashdata.github.io/washr/) · [pkgreview](https://github.com/openwashdata/pkgreview) · [Guide](https://openwashdata.github.io/fair-publishing/)]{.ref}
-:::
-
-::: {.fragment}
-- **What makes an agent's work reproducible?**
+- More important than ever: **that we get the data sharing right.** [[Blog: From a raw spreadsheet to a published data package in a day](https://ghe.ethz.ch/ghe-blog-news/2026/10/blog-from-a-raw-spreadsheet-to-a-published-data-package-in-a-day.html) · [washr](https://openwashdata.github.io/washr/) · [pkgreview](https://github.com/openwashdata/pkgreview) · [Guide](https://openwashdata.github.io/fair-publishing/) · [SDSC proposal, one page](https://github.com/openwashdata/sdsc-fairkit-poc)]{.ref}
 :::
 :::
 
 ::: {.notes}
-**Slide 9, what is left. 60 seconds.** Three clicks. No answers.
+**Slide 9, what is left. 50 seconds.** Two clicks. No answers.
 
 - **CLICK. What is human.** How do we track and declare it? It was my starting point in July and it still holds.
 - **CLICK. Data sharing.** FAIR is doable now, a raw spreadsheet becomes a published data package in a day. So getting it right matters more than ever.
-- **CLICK. Agents.** What makes the work of an agent reproducible?
 :::
 
 ## 2027: the local node at ETH
@@ -408,7 +434,7 @@ Only if someone asks: FAIR by doing went to the FAIR Coalition of ETH Zurich. Th
 ::::::
 
 ::: {.key .conference-key}
-Decision in February 2027. Then we look for funding: about 80 percent is still open.
+Proposal to [Congressi Stefano Franscini](https://csf.ethz.ch/). Decision in February 2027, then we look for funding.
 :::
 
 ::: {.notes}
@@ -416,7 +442,7 @@ Decision in February 2027. Then we look for funding: about 80 percent is still o
 
 - **Proposed for September 2028** at Monte Verità, with the African Reproducibility Network and the Swiss Reproducibility Network.
 - **Josiline and Gorka** are co-applicants, Liz is the main applicant. Josiline and Emmanuel give two of the keynotes.
-- **The decision** comes in February 2027. Then we need funding, about 80 percent of it is open.
+- **The decision** comes in February 2027. Then we look for funding.
 :::
 
 ## Thank you {.thanks-slide}

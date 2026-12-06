@@ -75,6 +75,15 @@ My review per slide is in `slides/review.md`. What it led to:
 - Slide 9 has no title. The first point also links my slides for the Data Stewardship Network, the second links washr, pkgreview and the guide.
 - Slide 10: the last sentence is gone.
 
+## Changes after my third review of 6 December 2026
+
+- Chart slides: no small print. One subtitle under the title gives the share outside my working hours, in the same place on every chart slide, and the source line reads "Source: commits dataset of my aboutme package".
+- May and June 2026: I also worked on Wednesday afternoon, so the outline of that chart is a full box from Monday to Thursday.
+- Agents: a count of 6 December over my clones finds a Claude trailer on about three quarters of my commits since July (about four in five outside my working hours). The number is in the speaker notes only, since the commits dataset has no column for it yet.
+- The timeline has no title and larger text.
+- Slide 9 has two points; the one on agents and reproducibility is gone.
+- Slide 11: the 80 percent is gone. The line reads "Proposal to Congressi Stefano Franscini", with a link, "Decision in February 2027, then we look for funding."
+
 ## Slide plan
 
 | Slide | Time | What is on it | What I say |
@@ -87,7 +96,7 @@ My review per slide is in `slides/review.md`. What it led to:
 | 6 | 1:35 | Chart: July to 3 December 2026, 2,142 commits | Five times the commits per month, more than half outside my working hours, part of it agents in my name |
 | 7 | 2:15 | Timeline of the year, thanks to SwissRN | I spare you the details |
 | 8 | 2:45 | The photo of the pink elephants, nothing else | The claim: agents write the paper, the data is what is left for us, and it is what we reward least |
-| 9 | 3:30 | Three points, one per click | What is human, data sharing, agents and reproducibility |
+| 9 | 3:30 | Two points, one per click | What is human, data sharing |
 | 10 | 4:30 | 2027: the local node at ETH | Connect the ETH researchers on reproducibility and agentic AI |
 | 11 | 5:00 | September 2028: the conference, partners, topics, decision in February 2027 | The invitation |
 | 12 | 5:30 | Thank you, details, QR code, photo | A word on the photo |
@@ -101,8 +110,6 @@ The deck sets the periods: before the leave is October 2025 to January 2026, sin
 ## Open
 
 - TODO are slides shown from my laptop?
-- TODO the slot is 5 minutes and the plan now runs to about 5:40. What goes?
-- TODO slide 7: without a link are the SDSC proposal and the conference proposal (both in private repositories).
-- TODO slide 7: the slides of this talk go to ghe-open.ch/slides, which the timeline links to already.
-- TODO slide 9: the one page brief of the SDSC proposal has no public address yet, so it is not linked.
-- TODO slide 11: my second review ends at the heading "slide 11", without a comment.
+- TODO I practise the talk to match the 5 minutes.
+- TODO slides 7 and 9 link the one page summary of the SDSC proposal at https://github.com/openwashdata/sdsc-fairkit-poc. The repository is built on my laptop and not public yet; the links work once it is.
+- TODO slide 6: add a column for assisted commits to the commits dataset in aboutme, so the share of commits with agents can go on the slide from code.
