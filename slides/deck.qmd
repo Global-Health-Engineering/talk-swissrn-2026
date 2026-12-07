@@ -373,6 +373,25 @@ Source: commits dataset of my [aboutme package](https://larnsce.github.io/aboutm
 - **Mostly with agents:** about three quarters of these commits carry a line that says Claude assisted, outside my working hours about four in five. CHECK before I say it: the number is a count of 6 December over my clones and is not in the dataset of the chart. How many of them ran with me away from the desk, the commits do not say.
 :::
 
+## My AI toolstack
+
+::: {.big-list .left-list}
+- [**Claude Code**](https://claude.com/claude-code) by Anthropic
+- In the **terminal**
+- **Remote Control** from my phone and iPad
+- **Recording** and local transcription
+- **llm-wiki**, my second brain, after [Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
+:::
+
+::: {.notes}
+**Slide 7, my AI toolstack. 20 seconds.** Shown, in my own words on the day.
+
+- **Claude Code** in the terminal is where the work happens.
+- **Remote Control** lets me follow a session from the phone or the iPad.
+- **Recording and local transcription:** I talk, and the text stays on my laptop.
+- **llm-wiki** is my second brain and knowledge base, built on the idea of Andrej Karpathy's LLM Wiki gist.
+:::
+
 ## {.timeline-slide}
 
 ::: {.timeline}
@@ -411,7 +430,7 @@ Source: commits dataset of my [aboutme package](https://larnsce.github.io/aboutm
 :::
 
 ::: {.notes}
-**Slide 7, the report. 30 seconds.** Shown, not read out.
+**Slide 8, the report. 30 seconds.** Shown, not read out.
 
 - **I spare you the details.** It is all on the slide, with links.
 - **The bottom row** carries the rest: the workshops are what the proposals, the talks and the writing build on.
@@ -426,7 +445,7 @@ Only if someone asks: FAIR by doing went to the FAIR Coalition of ETH Zurich. Th
 [Photo: [avansear on Unsplash](https://unsplash.com/photos/neon-elephant-signs-for-games-prizes-NU_05vnWjBM)]{.photo-credit}
 
 ::: {.notes}
-**Slide 8, the claim, the elephant in the room. 45 seconds.** Only the photo; the claim is spoken.
+**Slide 9, the claim, the elephant in the room. 45 seconds.** Only the photo; the claim is spoken.
 
 - **Agents can write** the analysis and the paper today, and they can do it reproducibly.
 - **What they cannot do** is collect the data and know what a column means.
@@ -447,7 +466,7 @@ Only if someone asks: FAIR by doing went to the FAIR Coalition of ETH Zurich. Th
 :::
 
 ::: {.notes}
-**Slide 9, what is left. 50 seconds.** Two clicks. No answers.
+**Slide 10, what is left. 50 seconds.** Two clicks. No answers.
 
 - **CLICK. What is human.** How do we track and declare it? It was my starting point in July and it still holds.
 - **CLICK. Data sharing.** FAIR is doable now, a raw spreadsheet becomes a published data package in a day. So getting it right matters more than ever.
@@ -461,7 +480,7 @@ Only if someone asks: FAIR by doing went to the FAIR Coalition of ETH Zurich. Th
 :::
 
 ::: {.notes}
-**Slide 10, the node. 30 seconds.**
+**Slide 11, the node. 30 seconds.**
 
 - **At ETH** there are groups that work on reproducibility and agents. They do not know the node yet.
 - **The node work of 2027** is to bring them together.
@@ -495,7 +514,7 @@ Proposal to [Congressi Stefano Franscini](https://csf.ethz.ch/). Decision in Feb
 :::
 
 ::: {.notes}
-**Slide 11, the conference. 30 seconds.**
+**Slide 12, the conference. 30 seconds.**
 
 - **Proposed for September 2028** at Monte Verità, with the African Reproducibility Network and the Swiss Reproducibility Network.
 - **Josiline and Gorka** are co-applicants, Liz is the main applicant. Josiline and Emmanuel give two of the keynotes.
@@ -533,7 +552,7 @@ My newsletter bitz (German and English): [buttondown.com/bitz](https://buttondow
 ::::::
 
 ::: {.notes}
-**Slide 12, thank you. 10 seconds.**
+**Slide 13, thank you. 10 seconds.**
 
 - **That is the direction** I am taking.
 - A word on the photo, in my own words on the day.

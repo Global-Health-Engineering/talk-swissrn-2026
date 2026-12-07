@@ -84,6 +84,12 @@ My review per slide is in `slides/review.md`. What it led to:
 - Slide 9 has two points; the one on agents and reproducibility is gone.
 - Slide 11: the 80 percent is gone. The line reads "Proposal to Congressi Stefano Franscini", with a link, "Decision in February 2027, then we look for funding."
 
+## Changes of 7 December 2026
+
+- A new slide 7, "My AI toolstack", after the chart since July: Claude Code by Anthropic, the terminal, Remote Control from my phone and iPad, recording and local transcription, and llm-wiki as my second brain, linked to Andrej Karpathy's LLM Wiki gist (<https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f>). The llm-wiki repository is private, so the slide links the gist only.
+- The deck has 13 slides. The slides from the timeline on move one number up, and the slide numbers in the sections above are the ones of their day.
+- The slide plan adds 20 seconds for the new slide and ends at 5:50 for a slot of 5 minutes. The run-throughs decide what gets shorter.
+
 ## Slide plan
 
 | Slide | Time | What is on it | What I say |
@@ -94,12 +100,13 @@ My review per slide is in `slides/review.md`. What it led to:
 | 4 | 0:55 | Chart: October 2025 to January 2026, 344 commits | Inside the dashed line of my working hours |
 | 5 | 1:20 | Chart: May to June 2026, 246 commits | Then I came back |
 | 6 | 1:35 | Chart: July to 3 December 2026, 2,142 commits | Five times the commits per month, more than half outside my working hours, part of it agents in my name |
-| 7 | 2:15 | Timeline of the year, thanks to SwissRN | I spare you the details |
-| 8 | 2:45 | The photo of the pink elephants, nothing else | The claim: agents write the paper, the data is what is left for us, and it is what we reward least |
-| 9 | 3:30 | Two points, one per click | What is human, data sharing |
-| 10 | 4:30 | 2027: the local node at ETH | Connect the ETH researchers on reproducibility and agentic AI |
-| 11 | 5:00 | September 2028: the conference, partners, topics, decision in February 2027 | The invitation |
-| 12 | 5:30 | Thank you, details, QR code, photo | A word on the photo |
+| 7 | 2:15 | My AI toolstack: Claude Code, terminal, Remote Control, recording and local transcription, llm-wiki | In my own words on the day |
+| 8 | 2:35 | Timeline of the year, thanks to SwissRN | I spare you the details |
+| 9 | 3:05 | The photo of the pink elephants, nothing else | The claim: agents write the paper, the data is what is left for us, and it is what we reward least |
+| 10 | 3:50 | Two points, one per click | What is human, data sharing |
+| 11 | 4:50 | 2027: the local node at ETH | Connect the ETH researchers on reproducibility and agentic AI |
+| 12 | 5:20 | September 2028: the conference, partners, topics, decision in February 2027 | The invitation |
+| 13 | 5:50 | Thank you, details, QR code, photo | A word on the photo |
 
 ## The data behind the charts
 
@@ -111,6 +118,6 @@ The deck sets the periods: before the leave is October 2025 to January 2026, sin
 
 - TODO are slides shown from my laptop?
 - TODO I practise the talk to match the 5 minutes.
-- TODO slides 7 and 9 link the one page summary of the SDSC proposal at https://github.com/openwashdata/sdsc-fairkit-poc. The repository is built on my laptop and not public yet; the links work once it is.
+- TODO slides 8 and 10 link the one page summary of the SDSC proposal at https://github.com/openwashdata/sdsc-fairkit-poc. The repository is built on my laptop and not public yet; the links work once it is.
 - TODO slide 6: add a column for assisted commits to the commits dataset in aboutme, so the share of commits with agents can go on the slide from code.
 - TODO the source line of the chart slides links https://larnsce.github.io/aboutme/. The aboutme repository is private on 6 December, so the link gives a 404 until the package is public.
