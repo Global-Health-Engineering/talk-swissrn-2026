@@ -284,7 +284,8 @@ $presentation-h3-font-size: 1.1em;
 // The conference slide.
 .reveal .conference { font-size: 0.74em; margin-top: 0.2em; }
 .reveal .conference li { margin-bottom: 0.35em; }
-.reveal .conference-key { font-size: 1em; margin-top: 0.3em; padding-top: 0.4em; }
+// 8 December 2026: the proposal line stands at the top, with the rule below it.
+.reveal .conference-key { font-size: 1em; margin-top: 0; padding-top: 0; border-top: 0; border-bottom: 4px solid var(--ink); padding-bottom: 0.3em; margin-bottom: 0.5em; }
 
 // Thank you: details, QR code, photo.
 .reveal .thanks-slide .thanks { font-size: 0.9em; }
@@ -314,3 +315,30 @@ $presentation-h3-font-size: 1.1em;
 .reveal .timeline .tl-line { grid-column: 1 / -1; border-top: 3px solid var(--ink); height: 0; margin-top: 4px; }
 // A word longer than a month column is set a little narrower.
 .reveal .timeline .tl-long { letter-spacing: -0.04em; font-size: 0.86em; }
+
+// 8 December 2026: the toolstack as a timeline, the month in front of each tool.
+.reveal .stack { font-size: 1.3em; padding-top: 0.6em; }
+.reveal .stack p { display: grid; grid-template-columns: 7.4em 1fr; gap: 0.75em 0.6em; margin: 0; }
+.reveal .stack .when { color: var(--accent); font-weight: 800; }
+.reveal .stack a::after { content: "\00a0\2197"; font-weight: 800; text-decoration: none; display: inline-block; }
+.reveal .title-in-sky .title-sub { display: block; font-size: 0.6em; font-weight: 400; letter-spacing: 0; margin-top: 0.3em; }
+// 8 December 2026: on the timelapse slide the dates of the frame sit on the
+// line of the subtitle, at the right.
+.reveal .timelapse-slide .sub { position: relative; z-index: 2; }
+.reveal .timelapse-slide .sub { margin-bottom: -83px; }
+// 8 December 2026: the reproducibility networks stand out on the conference slide.
+.reveal .conference .hl { background: var(--accent); color: var(--paper); font-weight: 800; padding: 0.05em 0.25em; white-space: nowrap; }
+// 8 December 2026, after my timed run: the claim stands on the elephant photo.
+.reveal .claim-on-photo {
+  position: absolute;
+  left: 0;
+  top: 560px;
+  width: 1180px;
+  padding: 0.5em 0.7em 0.3em;
+  background: var(--paper);
+  font-size: 1.25em;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.reveal .claim-on-photo p { margin: 0 0 0.4em 0; }
+.reveal .claim-on-photo p:last-child { color: var(--accent); }

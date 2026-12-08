@@ -90,23 +90,45 @@ My review per slide is in `slides/review.md`. What it led to:
 - The deck has 13 slides. The slides from the timeline on move one number up, and the slide numbers in the sections above are the ones of their day.
 - The slide plan adds 20 seconds for the new slide and ends at 5:50 for a slot of 5 minutes. The run-throughs decide what gets shorter.
 
+## Changes of 8 December 2026
+
+- Title slide: the large title is "SwissRN local node update", with "Three months off, and what came after" as the subtitle. Global Health Engineering carries a link.
+- Chart slides: the source line names the aboutme package without a link, as long as the package is not public.
+- Slide 6: the dates of the timelapse stand on the line of the subtitle, at the right.
+- Slide 7 is a timeline of my toolstack, the month in front of each tool, one row per click: Claude Code (March 2025), the commit skill (May 2026, linked), the daily review skill (June 2026), llm-wiki (June 2026), capture from my phone and the agent backlog (October 2026). Remote Control and the row on recording are gone; phone capture covers them.
+- Slide 10 has the title "These keep me thinking".
+- Slide 12: "Monte Verità" on a line of its own, the proposal line at the top, the reproducibility networks marked in purple. I have a line of my own with the Swiss Reproducibility Network; Elizabeth Tilley stands without a network.
+
+## Changes after my timed run of 8 December 2026
+
+The run took 5:25 for a slot of 5 minutes. What it led to:
+
+- The claim is back on slide 9, on the photo. Without it on the slide I leave it out.
+- Slide 7: a few words per click, not a sentence per row.
+- Slide 8: no counting of blog posts, proposals, talks and workshops.
+- Slide 6: I keep the sentence on less time at my desk and more time with people, and leave out why I am up at four in the morning.
+- Slide 5: the number of commits is in the title and is not said.
+- The speaker notes hold my words from the run, with the numbers of the slides (four months before the leave, 55 percent of my commits, the blog post of July, one proposal with the Swiss Data Science Center).
+- The slide plan below ends at 4:25.
+
 ## Slide plan
 
 | Slide | Time | What is on it | What I say |
 |----|----|----|----|
-| 1 | 0:00 | The beach photo with title, node, name and event | This is what I did for three months |
-| 2 | 0:20 | Activities: February, March, April. Two photos | I did not work, best decision in 15 years |
-| 3 | 0:40 | The empty week with the outline of my working hours | Seven rows, 24 squares, one per hour |
-| 4 | 0:55 | Chart: October 2025 to January 2026, 344 commits | Inside the dashed line of my working hours |
-| 5 | 1:20 | Chart: May to June 2026, 246 commits | Then I came back |
-| 6 | 1:35 | Chart: July to 3 December 2026, 2,142 commits | Five times the commits per month, more than half outside my working hours, part of it agents in my name |
-| 7 | 2:15 | My AI toolstack: Claude Code, terminal, Remote Control, recording and local transcription, llm-wiki | In my own words on the day |
-| 8 | 2:35 | Timeline of the year, thanks to SwissRN | I spare you the details |
-| 9 | 3:05 | The photo of the pink elephants, nothing else | The claim: agents write the paper, the data is what is left for us, and it is what we reward least |
-| 10 | 3:50 | Two points, one per click | What is human, data sharing |
-| 11 | 4:50 | 2027: the local node at ETH | Connect the ETH researchers on reproducibility and agentic AI |
-| 12 | 5:20 | September 2028: the conference, partners, topics, decision in February 2027 | The invitation |
-| 13 | 5:50 | Thank you, details, QR code, photo | A word on the photo |
+| 1 | 0:00 | The beach photo with title, name and event | Thanks, who I am, the first three months I was off |
+| 2 | 0:10 | Activities: February, March, April. Two photos | The best decision of my work life |
+| 3 | 0:20 | The empty week with the outline of my working hours | Monday to Sunday, midnight to midnight, my work week |
+| 4 | 0:35 | Chart: October 2025 to January 2026, 344 commits | Four months before the leave, already with Claude |
+| 5 | 0:55 | Chart: May to June 2026, 246 commits | Strict about my working hours |
+| 6 | 1:07 | Timelapse: July to 3 December 2026, 2,142 commits | 55 percent of my commits outside my working hours; less time at my desk, more time with people |
+| 7 | 1:47 | My AI toolstack as a timeline, one row per click | A few words per click |
+| 8 | 2:12 | Timeline of the year, thanks to SwissRN | I spare you the details |
+| 9 | 2:37 | The photo of the pink elephants with the claim | The claim, read from the slide |
+| 10 | 2:57 | These keep me thinking: two points, one per click | What is human, data sharing |
+| 11 | 3:42 | 2027: the local node at ETH | Connect the ETH researchers on reproducibility and agentic AI |
+| 12 | 3:52 | September 2028: the conference, proposal, partners, topics | The proposal, the conference, the networks |
+| 13 | 4:17 | Thank you, details, QR code, photo | Back to the beach |
+| End | 4:25 | | |
 
 ## The data behind the charts
 
@@ -117,7 +139,6 @@ The deck sets the periods: before the leave is October 2025 to January 2026, sin
 ## Open
 
 - TODO are slides shown from my laptop?
-- TODO I practise the talk to match the 5 minutes.
-- TODO slides 8 and 10 link the one page summary of the SDSC proposal at https://github.com/openwashdata/sdsc-fairkit-poc. The repository is built on my laptop and not public yet; the links work once it is.
+- TODO a second timed run on the notes of 8 December; the first took 5:25.
 - TODO slide 6: add a column for assisted commits to the commits dataset in aboutme, so the share of commits with agents can go on the slide from code.
-- TODO the source line of the chart slides links https://larnsce.github.io/aboutme/. The aboutme repository is private on 6 December, so the link gives a 404 until the package is public.
+- TODO the source line of the chart slides names the aboutme package without a link (8 December). The link to https://larnsce.github.io/aboutme/ comes back once the package is public.
