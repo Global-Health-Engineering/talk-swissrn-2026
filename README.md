@@ -4,7 +4,7 @@ Short talk at the annual meeting of the Swiss Reproducibility Network, Thursday 
 
 ## Status
 
-First draft of 28 November 2026, charts and slide 4 updated on 3 December 2026. The beach photo and four points in `outline.md` are open.
+First draft of 28 November 2026, charts and the list of the year updated on 3 December 2026, photos placed on 4 December 2026, rebuilt after my review on 6 December 2026 (12 slides, `slides/review.md`), a slide on my AI toolstack added on 7 December 2026 (13 slides), my final review and a timed run worked in on 8 December 2026, slide 9 changed from the claim to one question on 9 December 2026. The open points are at the end of `outline.md`.
 
 ## Files
 

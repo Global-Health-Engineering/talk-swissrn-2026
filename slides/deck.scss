@@ -180,3 +180,169 @@ $presentation-h3-font-size: 1.1em;
 .reveal .thanks { font-size: 0.95em; margin-top: 0.6em; }
 .reveal .thanks p { margin: 0 0 0.7em 0; line-height: 1.35; }
 .reveal .thanks + .ack { margin-top: 0.8em; }
+
+// Photos, 4 December 2026. Slide 1: the beach fills the slide, name and event
+// sit on a paper label at the bottom. Slide 2: two upright photos side by
+// side. Last slide: the upright photo fills the right, the exit line the left.
+.reveal .title-slide-own .ta.on-photo {
+  position: absolute;
+  left: 0;
+  top: 660px;
+  margin-top: 0;
+  padding: 0.5em 0.8em 0.1em;
+  border-top: none;
+  background: var(--paper);
+}
+.reveal .title-slide-own .ta.on-photo p { margin: 0 0 0.4em 0; }
+.reveal .photo-pair { display: flex; justify-content: center; gap: 40px; }
+.reveal .photo-pair p { margin: 0; }
+.reveal .photo-pair img { height: 830px; max-height: 830px; max-width: none; margin: 0; display: block; }
+// Changes of 6 December 2026: the list of the year and the invitation carry
+// more text, and the last slide is a photo without a line.
+.reveal .year-list { font-size: 1em; padding-top: 0.3em; }
+.reveal .year-list li { margin-bottom: 0.6em; }
+.reveal .year-list + .key { margin-top: 0.8em; }
+.reveal .invitation-list { font-size: 1.3em; padding-top: 0.4em; }
+.reveal .invitation-list li { margin-bottom: 0.5em; }
+.reveal .invitation-list li li { margin-bottom: 0.2em; font-size: 0.92em; }
+.reveal .invitation-list ul ul { margin-top: 0.3em; }
+
+// Changes after my review of 6 December 2026 (slides/review.md).
+// Title slide: title and details on one paper label over the photo.
+.reveal .title-in-sky {
+  position: absolute;
+  left: 0;
+  top: 40px;
+  padding: 0.3em 0.5em;
+  background: var(--paper);
+  font-size: 1.75em;
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.reveal .title-in-sky p { margin: 0; }
+.reveal .title-on-photo {
+  position: absolute;
+  left: 0;
+  top: 690px;
+  padding: 0.5em 0.8em 0.2em;
+  background: var(--paper);
+  font-size: 0.95em;
+}
+.reveal .title-on-photo p { margin: 0 0 0.3em 0; }
+
+// Photo pair under a title.
+.reveal .photo-pair-slide .photo-pair img { height: 720px; max-height: 720px; }
+
+// Chart slides: long titles and a source line under the chart.
+.reveal .slides section:has(.source) h2 { font-size: 1.45em; }
+
+// Every link in the body of a slide opens in a new tab and shows it.
+.reveal .timeline a::after,
+.reveal .left-list a::after,
+.reveal .thanks a::after { content: "\00a0\2197"; font-weight: 800; text-decoration: none; display: inline-block; }
+
+// The year as a timeline: months across, kinds of work down, the workshops
+// as the base row.
+.reveal .timeline {
+  display: grid;
+  grid-template-columns: 5.2em repeat(7, minmax(0, 1fr));
+  gap: 6px 8px;
+  font-size: 0.74em;
+  line-height: 1.1;
+  margin-top: -0.6em;
+  align-items: stretch;
+}
+.reveal .timeline p { display: contents; }
+.reveal .timeline .tl-corner { grid-column: 1; }
+.reveal .timeline .tl-month { font-weight: 800; padding-bottom: 0.1em; }
+.reveal .timeline .tl-row { grid-column: 1; font-weight: 800; padding-top: 0.2em; }
+.reveal .timeline .tl-cell { background: #E9E2D3; padding: 0.2em 0.4em; }
+.reveal .timeline .tl-cell.tl-base { background: var(--accent); color: var(--paper); font-weight: 800; }
+.reveal .timeline .tl-cell.tl-base a { color: var(--paper); }
+.reveal .timeline .tl-row.tl-base { color: var(--accent); }
+.reveal .timeline-key { font-size: 0.95em; margin-top: 0.5em; padding-top: 0.4em; }
+
+// The claim over the photo of the pink elephants.
+.reveal .claim-on-photo {
+  position: absolute;
+  left: 0;
+  top: 500px;
+  width: 1500px;
+  padding: 0.6em 0.8em 0.5em;
+  background: var(--paper);
+}
+.reveal .claim-on-photo .quote { font-size: 1.5em; font-weight: 800; line-height: 1.12; }
+.reveal .claim-on-photo .quote p { margin: 0; }
+.reveal .claim-on-photo .claim-key { font-size: 1.25em; font-weight: 800; margin-top: 0.5em; }
+.reveal .claim-on-photo .claim-key p { margin: 0; }
+
+.reveal .left-list { font-size: 1.45em; }
+.reveal .left-list .ref { display: block; font-size: 0.6em; margin-top: 0.3em; }
+
+// The conference slide.
+.reveal .conference { font-size: 0.74em; margin-top: 0.2em; }
+.reveal .conference li { margin-bottom: 0.35em; }
+// 8 December 2026: the proposal line stands at the top, with the rule below it.
+.reveal .conference-key { font-size: 1em; margin-top: 0; padding-top: 0; border-top: 0; border-bottom: 4px solid var(--ink); padding-bottom: 0.3em; margin-bottom: 0.5em; }
+
+// Thank you: details, QR code, photo.
+.reveal .thanks-slide .thanks { font-size: 0.9em; }
+.reveal .thanks-slide .thanks img { max-height: 400px; }
+.reveal .thanks-slide img.thanks-photo { max-height: 700px; height: 700px; }
+
+// Credit for the elephant photo, on the photo at the top left.
+.reveal .photo-credit { position: absolute; left: 0; top: 0; font-size: 0.5em; background: var(--paper); padding: 0.2em 0.5em; }
+
+// Second review, 6 December 2026.
+.reveal .timeline-ack { font-size: 0.5em; margin-top: 0.7em; }
+.reveal .left-slide .left-list { padding-top: 0.2em; }
+.reveal .left-list .ref a { margin-right: 0.1em; }
+
+// Third review, 6 December 2026: one subtitle line under the title of every
+// chart slide, a short source line, no title on the timeline.
+.reveal .sub { font-size: 1.05em; font-weight: 800; color: var(--accent); margin: 0.1em 0 0.3em 0; }
+.reveal .sub p { margin: 0; }
+.reveal .conference-key a::after { content: "\00a0\2197"; font-weight: 800; text-decoration: none; display: inline-block; }
+// The arrow stays with the last word of a link on the timeline.
+.reveal .timeline a::after { display: inline; }
+.reveal .timeline-slide .timeline-ack { margin-top: 0.5em; }
+// The source line of the chart slides links the aboutme package.
+.reveal .source a { color: var(--grey); }
+.reveal .source a::after { content: "\00a0\2197"; }
+// One horizontal line above each kind of work on the timeline.
+.reveal .timeline .tl-line { grid-column: 1 / -1; border-top: 3px solid var(--ink); height: 0; margin-top: 4px; }
+// A word longer than a month column is set a little narrower.
+.reveal .timeline .tl-long { letter-spacing: -0.04em; font-size: 0.86em; }
+
+// 8 December 2026: the toolstack as a timeline, the month in front of each tool.
+.reveal .stack { font-size: 1.3em; padding-top: 0.6em; }
+.reveal .stack p { display: grid; grid-template-columns: 7.4em 1fr; gap: 0.75em 0.6em; margin: 0; }
+.reveal .stack .when { color: var(--accent); font-weight: 800; }
+.reveal .stack a::after { content: "\00a0\2197"; font-weight: 800; text-decoration: none; display: inline-block; }
+.reveal .title-in-sky .title-sub { display: block; font-size: 0.6em; font-weight: 400; letter-spacing: 0; margin-top: 0.3em; }
+// 8 December 2026: on the timelapse slide the dates of the frame sit on the
+// line of the subtitle, at the right.
+.reveal .timelapse-slide .sub { position: relative; z-index: 2; }
+.reveal .timelapse-slide .sub { margin-bottom: -83px; }
+// 8 December 2026: the reproducibility networks stand out on the conference slide.
+.reveal .conference .hl { background: var(--accent); color: var(--paper); font-weight: 800; padding: 0.05em 0.25em; white-space: nowrap; }
+// 8 December 2026, after my timed run: the claim stands on the elephant photo.
+.reveal .claim-on-photo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  top: 560px;
+  width: 1180px;
+  padding: 0.5em 0.7em;
+  background: var(--paper);
+  font-size: 1.25em;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+// 9 December 2026: one question only, the box centred at the same height.
+.reveal .claim-on-photo p { margin: 0; }
