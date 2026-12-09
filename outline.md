@@ -111,6 +111,11 @@ The run took 5:25 for a slot of 5 minutes. What it led to:
 - The speaker notes hold my words from the run, with the numbers of the slides (four months before the leave, 55 percent of my commits, the blog post of July, one proposal with the Swiss Data Science Center).
 - The slide plan below ends at 4:25.
 
+## Changes of 9 December 2026
+
+- Slide 9 carries one question in place of the claim: "When agents write our proposals & papers, what is left for us?" The box is centred on the photo at the same height. The two points of slide 10 are what follows from it.
+- The chart data runs to 9 December 2026. Slide 6 reads 2,431 commits and 56 percent outside my working hours (before: 2,142 and 55 percent, with data to 3 December). The numbers of slides 4 and 5 stay at 344 and 246.
+
 ## Slide plan
 
 | Slide | Time | What is on it | What I say |
@@ -120,10 +125,10 @@ The run took 5:25 for a slot of 5 minutes. What it led to:
 | 3 | 0:20 | The empty week with the outline of my working hours | Monday to Sunday, midnight to midnight, my work week |
 | 4 | 0:35 | Chart: October 2025 to January 2026, 344 commits | Four months before the leave, already with Claude |
 | 5 | 0:55 | Chart: May to June 2026, 246 commits | Strict about my working hours |
-| 6 | 1:07 | Timelapse: July to 3 December 2026, 2,142 commits | 55 percent of my commits outside my working hours; less time at my desk, more time with people |
+| 6 | 1:07 | Timelapse: July to 9 December 2026, 2,431 commits | 56 percent of my commits outside my working hours; less time at my desk, more time with people |
 | 7 | 1:47 | My AI toolstack as a timeline, one row per click | A few words per click |
 | 8 | 2:12 | Timeline of the year, thanks to SwissRN | I spare you the details |
-| 9 | 2:37 | The photo of the pink elephants with the claim | The claim, read from the slide |
+| 9 | 2:37 | The photo of the pink elephants with the question | The question, read from the slide |
 | 10 | 2:57 | These keep me thinking: two points, one per click | What is human, data sharing |
 | 11 | 3:42 | 2027: the local node at ETH | Connect the ETH researchers on reproducibility and agentic AI |
 | 12 | 3:52 | September 2028: the conference, proposal, partners, topics | The proposal, the conference, the networks |

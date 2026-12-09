@@ -459,17 +459,14 @@ Source: commits dataset of my aboutme package
 [Photo: [avansear on Unsplash](https://unsplash.com/photos/neon-elephant-signs-for-games-prizes-NU_05vnWjBM)]{.photo-credit}
 
 ::: {.claim-on-photo}
-When agents write the analysis and the paper, the data and its documentation are what is left for us to get right.
-
-They are what we reward least.
+When agents write our proposals & papers,<br>what is left for us?
 :::
 
 ::: {.notes}
-**Slide 9, the claim. 20 seconds.** The claim is on the slide. Read it.
+**Slide 9, the question. 20 seconds.** The question is on the slide. Read it, then pause.
 
 - **But these workflows** also bring the big pink elephant into the room.
-- **The claim:** when agents write the analysis and the paper, the data and its documentation are what is left for us to get right.
-- **And** they are what we reward least.
+- **The question:** when agents write our proposals and papers, what is left for us?
 :::
 
 ## These keep me thinking {.left-slide}

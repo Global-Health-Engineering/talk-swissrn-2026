@@ -332,13 +332,17 @@ $presentation-h3-font-size: 1.1em;
 .reveal .claim-on-photo {
   position: absolute;
   left: 0;
+  right: 0;
+  margin: 0 auto;
   top: 560px;
   width: 1180px;
-  padding: 0.5em 0.7em 0.3em;
+  padding: 0.5em 0.7em;
   background: var(--paper);
   font-size: 1.25em;
   font-weight: 800;
   line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
 }
-.reveal .claim-on-photo p { margin: 0 0 0.4em 0; }
-.reveal .claim-on-photo p:last-child { color: var(--accent); }
+// 9 December 2026: one question only, the box centred at the same height.
+.reveal .claim-on-photo p { margin: 0; }
