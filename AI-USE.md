@@ -1,7 +1,5 @@
 # Use of AI tools in this talk
 
-Draft of 9 December 2026, written by Claude Code from the history of this repository, for Lars to correct.
-
 ## Tool
 
 Claude Code (Anthropic), run on the speaker's laptop in several sessions between 28 November and 9 December 2026.
