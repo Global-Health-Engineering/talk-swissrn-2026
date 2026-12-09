@@ -1,0 +1,98 @@
+{
+  "_files": [
+    "files/2026-12-10-swissrn-2026-talk-local-node-update.pdf",
+    "files/2026-12-10-swissrn-2026-talk-local-node-update.html"
+  ],
+  "access": {
+    "record": "public",
+    "files": "public"
+  },
+  "files": {
+    "enabled": true
+  },
+  "metadata": {
+    "resource_type": {
+      "id": "presentation"
+    },
+    "title": "SwissRN local node update: three months off, and what came after",
+    "publication_date": "2026-12-10",
+    "publisher": "Zenodo",
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ],
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Lars",
+          "family_name": "Schöbitz",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0000-0003-2196-5015"
+            }
+          ]
+        },
+        "affiliations": [
+          {
+            "name": "Global Health Engineering, ETH Zurich"
+          }
+        ]
+      }
+    ],
+    "description": "<p>Slides of a 5 minute talk in the session \"Activities of SwissRN\" of the annual meeting of the Swiss Reproducibility Network, as presented on 10 December 2026 in Lugano. The talk is the report of the SwissRN Local Node ETH Zurich for 2026. The record holds the slides as a PDF and as a self-contained HTML file that opens in a web browser and includes the speaker notes.</p><p><strong>Summary</strong></p><p>I was on leave from February to April 2026. The talk compares my commits by weekday and hour before the leave, in the two months after it and since July 2026, when coding agents took over much of the activity: more than half of the commits since July fall outside my working hours. It shows my AI toolstack and the writing, proposals, talks and workshops of the year, many of them supported by the Swiss Reproducibility Network. It then asks one question, \"When agents write our proposals &amp; papers, what is left for us?\", and names two points that follow from it: how we keep track of what is human, and that getting data sharing right matters more than ever. It closes with the plans of the local node at ETH Zurich for 2027 and with a proposal for a conference on sharing and reusing data in September 2028.</p><p><strong>Files, licence and AI use</strong></p><p>Three photos of my family that I showed in the talk are left out of the files in this record. The deck is shared under CC BY 4.0, except the photo on slide 9 by avansear, which is used under the Unsplash licence. The declaration of AI use for this talk is in the file AI-USE.md of the source repository.</p>",
+    "subjects": [
+      {
+        "subject": "reproducibility"
+      },
+      {
+        "subject": "coding agents"
+      },
+      {
+        "subject": "Git"
+      },
+      {
+        "subject": "data sharing"
+      },
+      {
+        "subject": "AI disclosure"
+      },
+      {
+        "subject": "Swiss Reproducibility Network"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/Global-Health-Engineering/talk-swissrn-2026/tree/v1.0.0",
+        "scheme": "url",
+        "relation_type": {
+          "id": "isderivedfrom"
+        }
+      },
+      {
+        "identifier": "https://ghe-open.ch/slides/swissrn-2026.html",
+        "scheme": "url",
+        "relation_type": {
+          "id": "isvariantformof"
+        }
+      }
+    ],
+    "version": "v1.0.0"
+  },
+  "custom_fields": {
+    "meeting:meeting": {
+      "title": "Annual meeting of the Swiss Reproducibility Network 2026",
+      "acronym": "SwissRN 2026",
+      "dates": "10 December 2026",
+      "place": "Lugano, Switzerland",
+      "session": "Activities of SwissRN"
+    }
+  }
+}

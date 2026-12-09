@@ -9,3 +9,10 @@ slides/deck.html
 slides/deck.pdf
 slides/deck_files/
 slides/since-july-timelapse.gif
+slides/since-july-last-frame.png
+slides/deck-static.html
+
+# Files uploaded to Zenodo, rebuilt from the sources
+zenodo/files/
+slides/deck-zenodo.html
+slides/deck-zenodo-static.html
