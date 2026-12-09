@@ -23,6 +23,11 @@ format:
       - file: replay-gif.html
     include-in-header:
       - file: font-face.html
+# static: true shows the last frame of the timelapse as a picture, for the PDF.
+# The metadata key zenodo (quarto render -M zenodo:true) leaves out the three
+# photos of my family, for the files on Zenodo.
+params:
+  static: false
 execute:
   echo: false
   warning: false
@@ -211,11 +216,19 @@ Swiss Reproducibility Network, annual meeting, Lugano, 10 December 2026
 
 ## Activities: February, March, April {.photo-pair-slide}
 
+::::: {.content-hidden when-meta="zenodo"}
 ::: {.photo-pair}
 ![](img/walking.jpg){fig-alt="A child walks across an empty beach in the morning light, with the sea and a wide sky behind."}
 
 ![](img/nest.jpg){fig-alt="A child builds a nest in the sand from seed pods, sticks, stones and shells."}
 :::
+:::::
+
+::::: {.content-visible when-meta="zenodo"}
+::: {.big-list .left-list}
+Two photos of my family on the beach are left out of this version.
+:::
+:::::
 
 ::: {.notes}
 **Slide 2, on the beach. 10 seconds.**
@@ -364,7 +377,14 @@ magick::image_write(
   magick::image_animate(frames, delay = 50, loop = 1, optimize = TRUE),
   "since-july-timelapse.gif"
 )
-knitr::include_graphics("since-july-timelapse.gif")
+if (isTRUE(params$static)) {
+  # For print: the last frame, the state of the last day in the data.
+  file.copy(frame_files[length(frame_files)], "since-july-last-frame.png",
+    overwrite = TRUE)
+  knitr::include_graphics("since-july-last-frame.png")
+} else {
+  knitr::include_graphics("since-july-timelapse.gif")
+}
 ```
 
 ::: {.source}
@@ -568,7 +588,9 @@ My newsletter bitz (German and English): [buttondown.com/bitz](https://buttondow
 :::
 
 ::: {.column width="38%"}
+::::: {.content-hidden when-meta="zenodo"}
 ![](img/sand.jpg){.thanks-photo fig-alt="Two children lie in the sand on a beach and look at the sea, next to a beach umbrella."}
+:::::
 :::
 ::::::
 
